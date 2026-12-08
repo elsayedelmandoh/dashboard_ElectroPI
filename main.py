@@ -4,12 +4,24 @@ import pandas as pd
 import plotly.express as px
 
 # Function to get data from MySQL
+def get_db_config():
+    try:
+        return st.secrets["mysql"]
+    except (KeyError, FileNotFoundError):
+        st.error(
+            "Missing MySQL credentials. Copy .streamlit/secrets.toml.example to "
+            ".streamlit/secrets.toml and fill in the [mysql] section."
+        )
+        st.stop()
+
+
 def get_data(query):
+    db = get_db_config()
     connection = mysql.connect(
-        host="localhost",
-        user="root",
-        password="YOUR_PASSWORD",
-        database="demo_database",
+        host=db["host"],
+        user=db["user"],
+        password=db["password"],
+        database=db["database"],
         auth_plugin='mysql_native_password'
     )
     data = pd.read_sql_query(query, connection)

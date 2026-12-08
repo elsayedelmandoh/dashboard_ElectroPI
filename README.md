@@ -62,7 +62,7 @@ This project aims to create a set of Streamlit dashboards for visualizing and an
 
 1. Install required dependencies using `pip install -r requirements.txt`.
 2. Import the provided MySQL database (`demo_database.sql`).
-3. Configure the database connection in the code.
+3. Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and fill in the MySQL `host`, `user`, `password` and `database`. The app reads them from `st.secrets["mysql"]`; `.streamlit/secrets.toml` is gitignored, so it never gets committed.
 4. Run the Streamlit application using `streamlit run main.py`.
 
 ## Contributing
